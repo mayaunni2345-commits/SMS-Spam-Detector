@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Shield | Smart Spam Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-icon">🛡️</span>
+            SMS Shield
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#detector">Spam Detector</a>
+        </nav>
+
+        <a href="#detector" class="nav-button">Try Now ↗</a>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                AI POWERED SMS PROTECTION
+            </div>
+
+            <h1>
+                Stay Safe.<br>
+                Stay <span class="gradient-text">Smart.</span>
+            </h1>
+
+            <p>
+                Protect yourself from unwanted and suspicious SMS messages.
+                Our Machine Learning model helps identify spam messages
+                and keeps your digital communication safer.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#detector" class="primary-button">
+                    Check Your Message →
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>98.3%</h3>
+                    <p>Test Accuracy</p>
+                </div>
+
+                <div>
+                    <h3>AI</h3>
+                    <p>Powered Detection</p>
+                </div>
+
+                <div>
+                    <h3>24/7</h3>
+                    <p>Stay Alert</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="shield-card">
+                <div class="shield-icon">🛡️</div>
+                <h2>Your Safety Matters</h2>
+                <p>Smart Message Protection</p>
+
+                <div class="security-line">
+                    <span class="security-dot"></span>
+                    Security System Active
+                </div>
+            </div>
+
+            <div class="floating-card floating-top">
+                <span>✓</span> Safe Message
+            </div>
+
+            <div class="floating-card floating-bottom">
+                <span>⚠</span> Spam Protection
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span class="section-tag">WHY SMS SHIELD?</span>
+            <h2>Smart Protection for <span class="gradient-text">Every Message</span></h2>
+            <p>Simple, intelligent and easy-to-use SMS protection.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Detection</h3>
+                <p>Uses a trained Machine Learning model to classify messages.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Quick Analysis</h3>
+                <p>Check your SMS and receive a prediction within seconds.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Stay Protected</h3>
+                <p>Identify suspicious messages and stay alert to possible scams.</p>
+            </div>
+
+        </div>
+
+    </section>
+     
+<!-- SECURITY DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+
+    <div class="section-heading">
+        <span class="section-tag">SECURITY OVERVIEW</span>
+        <h2>Your Security <span class="gradient-text">Dashboard</span></h2>
+        <p>Monitor your SMS protection activity in real time.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card total-card">
+            <div class="dashboard-card-icon">📩</div>
+            <h3>Total Messages</h3>
+            <p class="dashboard-number" id="totalMessages">0</p>
+            <span>Messages analyzed</span>
+        </div>
+
+        <div class="dashboard-card spam-card">
+            <div class="dashboard-card-icon">⚠️</div>
+            <h3>Spam Detected</h3>
+            <p class="dashboard-number" id="spamMessages">0</p>
+            <span>Suspicious messages</span>
+        </div>
+
+        <div class="dashboard-card safe-card">
+            <div class="dashboard-card-icon">🛡️</div>
+            <h3>Safe Messages</h3>
+            <p class="dashboard-number" id="safeMessages">0</p>
+            <span>Messages classified safe</span>
+        </div>
+
+        <div class="dashboard-card rate-card">
+            <div class="dashboard-card-icon">📊</div>
+            <h3>Spam Rate</h3>
+            <p class="dashboard-number" id="spamRate">0%</p>
+            <span>Of analyzed messages</span>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- SMS Detector Section -->
+    <section class="detector-section" id="detector">
+
+        <div class="section-heading">
+            <span class="section-tag">TRY IT YOURSELF</span>
+            <h2>Check Your <span class="gradient-text">SMS Message</span></h2>
+            <p>Enter your message below and let our AI model analyze it.</p>
+        </div>
+
+        <div class="container">
+
+            <div class="detector-header">
+                <div class="detector-icon">🛡️</div>
+
+                <div>
+                    <h2>SMS Spam Detector</h2>
+                    <p>Your smart message security assistant</p>
+                </div>
+            </div>
+
+            <label for="message">Enter your SMS message</label>
+
+            <textarea
+                id="message"
+                rows="5"
+                maxlength="160"
+                placeholder="Enter your SMS message here..."
+                oninput="updateCount()"
+            ></textarea>
+
+            <p id="charCount">Characters: 0 / 160</p>
+
+            <div class="buttons">
+
+                <button class="check-button" onclick="checkSpam()">
+                    🔍 Check Spam
+                </button>
+
+                <button class="sample-btn" onclick="sampleMessage()">
+                    Sample SMS
+                </button>
+
+                <button class="normal-btn" onclick="normalMessage()">
+                    Normal SMS
+                </button>
+
+                <button class="clear-btn" onclick="clearMessage()">
+                    Clear
+                </button>
+
+            </div>
+
+            <!-- AI Scanning and Result Panel -->
+            <div id="resultBox" class="result-box">
+
+                <div id="scanPanel" class="scan-panel" aria-live="polite">
+
+                    <div class="scan-shield">🛡️</div>
+
+                    <h3>AI is scanning your message</h3>
+
+                    <p id="scanStatus">
+                        Checking message patterns and suspicious signals...
+                    </p>
+
+                    <div class="scan-track">
+                        <div class="scan-progress"></div>
+                    </div>
+
+                    <span class="scan-caption">
+                        PLEASE WAIT · SECURE ANALYSIS
+                    </span>
+
+                </div>
+
+                <div class="result-symbol" id="resultSymbol"></div>
+
+                <h2 id="result"></h2>
+
+                <p id="details"></p>
+
+                <!-- Spam Risk Meter -->
+                <div id="riskMeter" class="risk-meter" style="display: none;">
+
+                    <div class="risk-meter-heading">
+                        <span>🛡️ Spam Risk Level</span>
+                        <strong id="riskLabel">ANALYZING</strong>
+                    </div>
+
+                    <div class="risk-meter-track">
+                        <div id="riskFill" class="risk-meter-fill"></div>
+                    </div>
+
+                    <div class="risk-meter-footer">
+                        <span>Estimated spam risk</span>
+                        <strong id="riskScore">0%</strong>
+                    </div>
+
+                    <p class="risk-note">
+                        Risk score estimated from the trained ML model.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="privacy-note">
+                🔐 Your message is checked by the local project model.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-logo">🛡️ SMS Shield</div>
+
+        <p>Stay Safe. Stay Smart. Stay Alert!</p>
+
+        <p class="copyright">
+            © 2026 SMS Spam Detector | Built with Machine Learning
+        </p>
+
+    </footer>
+
+    <script>
+        let totalChecked = 0;
+        let spamDetected = 0;
+        let safeDetected = 0;
+        function updateDashboard(prediction) {
+
+    totalChecked++;
+
+    if (prediction === "SPAM") {
+        spamDetected++;
+    } else {
+        safeDetected++;
+    }
+
+}
+        const spamPercentage = Math.round(
+        (spamDetected / totalChecked) * 100);
+
+        document.getElementById("totalMessages").innerText = totalChecked;
+        document.getElementById("spamMessages").innerText = spamDetected;
+        document.getElementById("safeMessages").innerText = safeDetected;
+        document.getElementById("spamRate").innerText = spamPercentage + "%";
+        // Check SMS using the trained Machine Learning model
+        async function checkSpam() {
+
+            const message = document.getElementById("message").value;
+            const result = document.getElementById("result");
+            const details = document.getElementById("details");
+            const resultBox = document.getElementById("resultBox");
+            const resultSymbol = document.getElementById("resultSymbol");
+            const scanPanel = document.getElementById("scanPanel");
+
+            const riskMeter = document.getElementById("riskMeter");
+            const riskFill = document.getElementById("riskFill");
+            const riskLabel = document.getElementById("riskLabel");
+            const riskScoreDisplay = document.getElementById("riskScore");
+
+            if (message.trim() === "") {
+
+                resultBox.style.display = "block";
+                resultBox.className = "result-box error-result";
+
+                scanPanel.style.display = "none";
+                resultSymbol.style.display = "block";
+
+                riskMeter.style.display = "none";
+
+                resultSymbol.innerText = "!";
+                result.className = "normal";
+                result.innerText = "Please enter a message first!";
+
+                details.innerText = "";
+
+                return;
+            }
+
+            // Show live scanning animation
+            resultBox.style.display = "block";
+            resultBox.className = "result-box loading-result";
+
+            scanPanel.style.display = "flex";
+            resultSymbol.style.display = "none";
+
+            riskMeter.style.display = "none";
+
+            result.innerText = "";
+            details.innerText = "";
+
+            const scanStatus = document.getElementById("scanStatus");
+
+            scanStatus.innerText =
+                "Checking message patterns and suspicious signals...";
+
+            try {
+
+                // Send the SMS to the real Python ML model
+                // Keep the animation visible briefly.
+                const [response] = await Promise.all([
+
+                    fetch("/check-spam", {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            message: message
+                        })
+                    }),
+
+                    new Promise(resolve => setTimeout(resolve, 1100))
+
+                ]);
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Something went wrong");
+                }
+
+                // Hide scanning animation
+                scanPanel.style.display = "none";
+                resultSymbol.style.display = "block";
+
+                // Display actual ML prediction
+                if (data.result === "SPAM") {
+
+                    resultBox.className = "result-box spam-result";
+
+                    resultSymbol.innerText = "⚠️";
+
+                    result.className = "spam";
+
+                    result.innerText = "SPAM DETECTED!";
+
+                } else {
+
+                    resultBox.className = "result-box safe-result";
+
+                    resultSymbol.innerText = "✓";
+
+                    result.className = "not-spam";
+
+                    result.innerText = "SAFE MESSAGE";
+
+                }
+
+                // Display prediction details
+                details.innerHTML =
+                    "<strong>Prediction:</strong> " + data.result +
+                    "<br><strong>ML Confidence:</strong> " +
+                    data.confidence + "%" +
+                    "<br><br><small>Analyzed using our trained Machine Learning model.</small>";
+
+                // Calculate estimated spam risk from model confidence
+                const confidence = Number(data.confidence);
+
+                if (!Number.isFinite(confidence)) {
+                    throw new Error("The model returned an invalid confidence score.");
+                }
+
+                let spamRisk;
+
+                if (data.result === "SPAM") {
+                    spamRisk = confidence;
+                } else {
+                    spamRisk = 100 - confidence;
+                }
+
+                // Keep the score between 0 and 100
+                spamRisk = Math.max(0, Math.min(100, spamRisk));
+
+                const displayedRisk = Math.round(spamRisk);
+
+                // Show the risk meter
+                riskMeter.style.display = "block";
+
+                riskFill.style.width = displayedRisk + "%";
+                riskScoreDisplay.innerText = displayedRisk + "%";
+
+                riskFill.className = "risk-meter-fill";
+
+                if (displayedRisk < 35) {
+
+                    riskLabel.innerText = "LOW RISK";
+                    riskFill.classList.add("risk-low");
+
+                } else if (displayedRisk < 65) {
+
+                    riskLabel.innerText = "MEDIUM RISK";
+                    riskFill.classList.add("risk-medium");
+
+                } else {
+
+                    riskLabel.innerText = "HIGH RISK";
+                    riskFill.classList.add("risk-high");
+
+                }
+               updateDashboard(data.result);
+            } catch (error) {
+
+                scanPanel.style.display = "none";
+                resultSymbol.style.display = "block";
+
+                riskMeter.style.display = "none";
+
+                resultBox.className = "result-box error-result";
+
+                resultSymbol.innerText = "!";
+
+                result.className = "normal";
+
+                result.innerText = "Unable to analyze message";
+
+                details.innerText = error.message;
+
+            }
+
+        }
+
+        // Clear message and results
+        function clearMessage() {
+
+            document.getElementById("message").value = "";
+
+            document.getElementById("charCount").innerText =
+                "Characters: 0 / 160";
+
+            document.getElementById("result").innerText = "";
+            document.getElementById("result").className = "";
+
+            document.getElementById("details").innerText = "";
+
+            document.getElementById("resultSymbol").innerText = "";
+
+            document.getElementById("resultBox").style.display = "none";
+
+            document.getElementById("scanPanel").style.display = "none";
+
+            document.getElementById("riskMeter").style.display = "none";
+
+            document.getElementById("riskFill").style.width = "0%";
+            document.getElementById("riskScore").innerText = "0%";
+            document.getElementById("riskLabel").innerText = "ANALYZING";
+
+            document.getElementById("resultSymbol").style.display = "block";
+
+        }
+
+        // Update character counter
+        function updateCount() {
+
+            let message = document.getElementById("message").value;
+
+            let counter = document.getElementById("charCount");
+
+            counter.innerText =
+                "Characters: " + message.length + " / 160";
+
+            if (message.length >= 140) {
+
+                counter.style.color = "#ef4444";
+
+            } else {
+
+                counter.style.color = "#155eef";
+
+            }
+
+        }
+
+        // Insert sample spam message
+        function sampleMessage() {
+
+            document.getElementById("message").value =
+                "Congratulations! You won a free prize! Claim now!";
+
+            updateCount();
+
+        }
+
+        // Insert normal SMS message
+        function normalMessage() {
+
+            document.getElementById("message").value =
+                "Hello, how are you? Have a nice day!";
+
+            updateCount();
+
+        }
+
+        // Reveal sections when scrolling
+        const revealObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll(
+            ".section-heading, .feature-card, .container"
+        ).forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+    </script>
+
+</body>
+</html>
