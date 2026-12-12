@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Analysis | SMS Shield</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: white;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        header h2 {
+            color: #22d3ee;
+        }
+
+        a {
+            color: #22d3ee;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #b8c7d9;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #10243d;
+            border: 1px solid #164e63;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #164e63;
+            background: #071426;
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #071426;
+            border-radius: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡️ SMS Shield</h2>
+    <a href="/">Home</a>
+</header>
+
+<main class="container">
+
+    <h1>⚡ Quick Analysis</h1>
+
+    <p class="subtitle">
+        Enter any SMS message below. Our machine learning
+        model will analyze it and identify whether it is
+        SPAM or SAFE.
+    </p>
+
+    <div class="card">
+
+        <textarea
+            id="message"
+            placeholder="Enter your SMS message here..."
+        ></textarea>
+
+        <button onclick="analyzeMessage()">
+            🔍 Analyze Message
+        </button>
+
+        <p id="status"></p>
+
+        <div id="result">
+            <h2 id="prediction"></h2>
+            <p id="confidence"></p>
+            <p id="suspicious"></p>
+        </div>
+
+    </div>
+
+    <a href="/" class="back-btn">
+        ← Back to SMS Shield
+</a>
+
+</main>
+
+<script>
+async function analyzeMessage() {
+
+    const message = document.getElementById("message").value.trim();
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    if (!message) {
+        status.textContent = "Please enter a message first!";
+        result.style.display = "none";
+        return;
+    }
+
+    status.textContent = "🔄 Analyzing your message...";
+    result.style.display = "none";
+
+    try {
+        const response = await fetch("/check-spam", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Analysis failed.");
+        }
+
+        document.getElementById("prediction").textContent =
+            "Result: " + data.result;
+
+        document.getElementById("confidence").textContent =
+            "Confidence: " + data.confidence + "%";
+
+        const words = Array.isArray(data.suspicious_words)
+            ? data.suspicious_words.join(", ")
+            : "None identified";
+
+        document.getElementById("suspicious").textContent =
+            "Suspicious words: " + words;
+
+        result.style.display = "block";
+        status.textContent = "✅ Analysis completed!";
+
+    } catch (error) {
+        status.textContent =
+            "Unable to analyze. Please check that the SMS Shield server is running.";
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>

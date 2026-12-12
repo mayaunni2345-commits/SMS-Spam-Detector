@@ -15,7 +15,22 @@ model = joblib.load(MODEL_PATH)
 @app.route("/")
 def home():
     return send_from_directory(BASE_DIR, "index.html")
+    # AI DETECTION PAGE
+@app.route("/ai-detection.html")
+def ai_detection():
+    return send_from_directory(BASE_DIR, "ai-detection.html")
 
+
+# QUICK ANALYSIS PAGE
+@app.route("/quick-analysis.html")
+def quick_analysis():
+    return send_from_directory(BASE_DIR, "quick-analysis.html")
+
+
+# STAY PROTECTED PAGE
+@app.route("/stay-protected.html")
+def stay_protected():
+    return send_from_directory(BASE_DIR, "stay-protected.html")
 
 @app.route("/style.css")
 def style():

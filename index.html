@@ -6,33 +6,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMS Shield | Smart Spam Detector</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* MESSAGE HISTORY */
+        .history-section {
+            padding: 70px 8%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .history-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .history-section > p {
+            margin-bottom: 25px;
+        }
+
+        #historyList {
+            max-width: 850px;
+            margin: 25px auto;
+            text-align: left;
+        }
+
+        .history-item {
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(0,200,255,0.2);
+            overflow-wrap: anywhere;
+        }
+
+        .history-item p {
+            margin: 8px 0;
+        }
+
+        .history-section button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #ef4444;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .history-section button:hover {
+            opacity: 0.85;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Animated Background -->
+    <!-- ANIMATED BACKGROUND -->
     <div class="background-glow glow-one"></div>
     <div class="background-glow glow-two"></div>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="navbar">
         <a href="#home" class="logo">
             <span class="logo-icon">🛡️</span>
             SMS Shield
         </a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#detector">Spam Detector</a>
-        </nav>
+       
+<nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#history">Message History</a>
+    <a href="#detector">Spam Detector</a>
+    <a href="#about">About Us</a>
+</nav>
+
 
         <a href="#detector" class="nav-button">Try Now ↗</a>
     </header>
 
-    <!-- Home Section -->
+    <!-- HOME SECTION -->
     <section class="hero" id="home">
-
         <div class="hero-content">
 
             <div class="status-badge">
@@ -77,7 +132,6 @@
                     <p>Stay Alert</p>
                 </div>
             </div>
-
         </div>
 
         <div class="hero-visual">
@@ -103,86 +157,121 @@
                 <span>⚠</span> Spam Protection
             </div>
         </div>
-
     </section>
 
-    <!-- Features Section -->
+    <!-- FEATURES SECTION -->
     <section class="features-section" id="features">
 
         <div class="section-heading">
             <span class="section-tag">WHY SMS SHIELD?</span>
-            <h2>Smart Protection for <span class="gradient-text">Every Message</span></h2>
+            <h2>Smart Protection for
+                <span class="gradient-text">Every Message</span>
+            </h2>
             <p>Simple, intelligent and easy-to-use SMS protection.</p>
         </div>
+        
+<div class="features-grid">
 
-        <div class="features-grid">
+    <!-- AI DETECTION -->
+    <a href="ai-detection.html" class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Detection</h3>
+        <p>Uses a trained Machine Learning model to classify messages.</p>
+    </a>
 
-            <div class="feature-card">
-                <div class="feature-icon">🤖</div>
-                <h3>AI Detection</h3>
-                <p>Uses a trained Machine Learning model to classify messages.</p>
+    <!-- QUICK ANALYSIS -->
+    <a href="quick-analysis.html" class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Quick Analysis</h3>
+        <p>Check your SMS and receive a prediction within seconds.</p>
+    </a>
+
+    <!-- STAY PROTECTED -->
+    <a href="stay-protected.html" class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Stay Protected</h3>
+        <p>Identify suspicious messages and stay alert to possible scams.</p>
+    </a>
+
+</div>
+
+        
+    </section>
+
+    <!-- SECURITY DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+
+        <div class="section-heading">
+            <span class="section-tag">SECURITY OVERVIEW</span>
+            <h2>Your Security
+                <span class="gradient-text">Dashboard</span>
+            </h2>
+            <p>Monitor your SMS protection activity in real time.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card total-card">
+                <div class="dashboard-card-icon">📩</div>
+                <h3>Total Messages</h3>
+                <p class="dashboard-number" id="totalMessages">0</p>
+                <span>Messages analyzed</span>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Quick Analysis</h3>
-                <p>Check your SMS and receive a prediction within seconds.</p>
+            <div class="dashboard-card spam-card">
+                <div class="dashboard-card-icon">⚠️</div>
+                <h3>Spam Detected</h3>
+                <p class="dashboard-number" id="spamMessages">0</p>
+                <span>Suspicious messages</span>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <h3>Stay Protected</h3>
-                <p>Identify suspicious messages and stay alert to possible scams.</p>
+            <div class="dashboard-card safe-card">
+                <div class="dashboard-card-icon">🛡️</div>
+                <h3>Safe Messages</h3>
+                <p class="dashboard-number" id="safeMessages">0</p>
+                <span>Messages classified safe</span>
+            </div>
+
+            <div class="dashboard-card rate-card">
+                <div class="dashboard-card-icon">📊</div>
+                <h3>Spam Rate</h3>
+                <p class="dashboard-number" id="spamRate">0%</p>
+                <span>Of analyzed messages</span>
             </div>
 
         </div>
+    </section>
+
+    <!-- MESSAGE HISTORY -->
+    <section class="history-section" id="history">
+
+        <div class="section-heading">
+            <span class="section-tag">YOUR ACTIVITY</span>
+            <h2>Message <span class="gradient-text">History</span></h2>
+            <p>Your previously checked messages are saved here.</p>
+        </div>
+
+        <div class="history-actions">
+    <button onclick="exportHistory()" class="export-btn">
+        📥 Export Message History
+    </button>
+
+    <button onclick="clearHistory()">
+        🗑️ Clear History
+    </button>
+</div>
+
+<div id="historyList">
+    <p>No messages checked yet.</p>
+</div>
+
+        <button type="button" onclick="clearHistory()">
+            🗑️ Clear History
+        </button>
 
     </section>
-     
-<!-- SECURITY DASHBOARD -->
-<section class="dashboard-section" id="dashboard">
 
-    <div class="section-heading">
-        <span class="section-tag">SECURITY OVERVIEW</span>
-        <h2>Your Security <span class="gradient-text">Dashboard</span></h2>
-        <p>Monitor your SMS protection activity in real time.</p>
-    </div>
-
-    <div class="dashboard-grid">
-
-        <div class="dashboard-card total-card">
-            <div class="dashboard-card-icon">📩</div>
-            <h3>Total Messages</h3>
-            <p class="dashboard-number" id="totalMessages">0</p>
-            <span>Messages analyzed</span>
-        </div>
-
-        <div class="dashboard-card spam-card">
-            <div class="dashboard-card-icon">⚠️</div>
-            <h3>Spam Detected</h3>
-            <p class="dashboard-number" id="spamMessages">0</p>
-            <span>Suspicious messages</span>
-        </div>
-
-        <div class="dashboard-card safe-card">
-            <div class="dashboard-card-icon">🛡️</div>
-            <h3>Safe Messages</h3>
-            <p class="dashboard-number" id="safeMessages">0</p>
-            <span>Messages classified safe</span>
-        </div>
-
-        <div class="dashboard-card rate-card">
-            <div class="dashboard-card-icon">📊</div>
-            <h3>Spam Rate</h3>
-            <p class="dashboard-number" id="spamRate">0%</p>
-            <span>Of analyzed messages</span>
-        </div>
-
-    </div>
-
-</section>
-
-    <!-- SMS Detector Section -->
+    <!-- SMS DETECTOR -->
     <section class="detector-section" id="detector">
 
         <div class="section-heading">
@@ -212,6 +301,14 @@
                 oninput="updateCount()"
             ></textarea>
 
+            <!-- VOICE INPUT -->
+            <div class="voice-input-container">
+                <button type="button" id="voiceBtn" onclick="startVoiceInput()">
+                    🎤 Speak Message
+                </button>
+                <span id="voiceStatus">Click to speak your message</span>
+            </div>
+
             <p id="charCount">Characters: 0 / 160</p>
 
             <div class="buttons">
@@ -234,7 +331,7 @@
 
             </div>
 
-            <!-- AI Scanning and Result Panel -->
+            <!-- RESULT AND SCANNING PANEL -->
             <div id="resultBox" class="result-box">
 
                 <div id="scanPanel" class="scan-panel" aria-live="polite">
@@ -263,8 +360,8 @@
 
                 <p id="details"></p>
 
-                <!-- Spam Risk Meter -->
-                <div id="riskMeter" class="risk-meter" style="display: none;">
+                <!-- SPAM RISK METER -->
+                <div id="riskMeter" class="risk-meter" style="display:none;">
 
                     <div class="risk-meter-heading">
                         <span>🛡️ Spam Risk Level</span>
@@ -293,10 +390,9 @@
             </div>
 
         </div>
-
     </section>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="footer">
 
         <div class="footer-logo">🛡️ SMS Shield</div>
@@ -309,210 +405,187 @@
 
     </footer>
 
+<section id="about" class="about-section">
+    <h2>About SMS Shield</h2>
+    <p>
+        SMS Shield is a smart spam detection platform designed
+        to identify suspicious messages and protect users from
+        unwanted messages and online scams.
+    </p>
+    <p>
+        Our mission is to make digital communication safer
+        through intelligent message analysis.
+    </p>
+</section>
+
     <script>
+        // DASHBOARD COUNTERS
         let totalChecked = 0;
         let spamDetected = 0;
         let safeDetected = 0;
+
         function updateDashboard(prediction) {
+            totalChecked++;
 
-    totalChecked++;
+            if (prediction === "SPAM") {
+                spamDetected++;
+            } else {
+                safeDetected++;
+            }
 
-    if (prediction === "SPAM") {
-        spamDetected++;
-    } else {
-        safeDetected++;
-    }
+            const spamPercentage = Math.round(
+                (spamDetected / totalChecked) * 100
+            );
 
-}
-        const spamPercentage = Math.round(
-        (spamDetected / totalChecked) * 100);
+            document.getElementById("totalMessages").innerText = totalChecked;
+            document.getElementById("spamMessages").innerText = spamDetected;
+            document.getElementById("safeMessages").innerText = safeDetected;
+            document.getElementById("spamRate").innerText = spamPercentage + "%";
+        }
 
-        document.getElementById("totalMessages").innerText = totalChecked;
-        document.getElementById("spamMessages").innerText = spamDetected;
-        document.getElementById("safeMessages").innerText = safeDetected;
-        document.getElementById("spamRate").innerText = spamPercentage + "%";
-        // Check SMS using the trained Machine Learning model
+        // CHECK SPAM
         async function checkSpam() {
+            const messageBox = document.getElementById("message");
+            const message = messageBox.value.trim();
 
-            const message = document.getElementById("message").value;
-            const result = document.getElementById("result");
-            const details = document.getElementById("details");
-            const resultBox = document.getElementById("resultBox");
-            const resultSymbol = document.getElementById("resultSymbol");
-            const scanPanel = document.getElementById("scanPanel");
-
-            const riskMeter = document.getElementById("riskMeter");
-            const riskFill = document.getElementById("riskFill");
-            const riskLabel = document.getElementById("riskLabel");
-            const riskScoreDisplay = document.getElementById("riskScore");
-
-            if (message.trim() === "") {
-
-                resultBox.style.display = "block";
-                resultBox.className = "result-box error-result";
-
-                scanPanel.style.display = "none";
-                resultSymbol.style.display = "block";
-
-                riskMeter.style.display = "none";
-
-                resultSymbol.innerText = "!";
-                result.className = "normal";
-                result.innerText = "Please enter a message first!";
-
-                details.innerText = "";
-
+            if (!message) {
+                alert("Please enter a message first!");
                 return;
             }
 
-            // Show live scanning animation
+            const resultBox = document.getElementById("resultBox");
+            const scanPanel = document.getElementById("scanPanel");
+
             resultBox.style.display = "block";
-            resultBox.className = "result-box loading-result";
+            scanPanel.style.display = "block";
 
-            scanPanel.style.display = "flex";
-            resultSymbol.style.display = "none";
-
-            riskMeter.style.display = "none";
-
-            result.innerText = "";
-            details.innerText = "";
-
-            const scanStatus = document.getElementById("scanStatus");
-
-            scanStatus.innerText =
-                "Checking message patterns and suspicious signals...";
+            document.getElementById("result").innerText = "";
+            document.getElementById("details").innerText = "";
+            document.getElementById("riskMeter").style.display = "none";
+            document.getElementById("resultSymbol").style.display = "none";
 
             try {
+                const response = await fetch("/check-spam", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                });
 
-                // Send the SMS to the real Python ML model
-                // Keep the animation visible briefly.
-                const [response] = await Promise.all([
-
-                    fetch("/check-spam", {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            message: message
-                        })
-                    }),
-
-                    new Promise(resolve => setTimeout(resolve, 1100))
-
-                ]);
+                if (!response.ok) {
+                    throw new Error("Server error. Please try again.");
+                }
 
                 const data = await response.json();
 
-                if (!response.ok) {
-                    throw new Error(data.error || "Something went wrong");
+                if (!data.result) {
+                    throw new Error("Unexpected response from server.");
                 }
 
-                // Hide scanning animation
+                const isSpam = data.result === "SPAM";
+
                 scanPanel.style.display = "none";
-                resultSymbol.style.display = "block";
 
-                // Display actual ML prediction
-                if (data.result === "SPAM") {
+                const resultElement = document.getElementById("result");
+                const detailsElement = document.getElementById("details");
+                const symbolElement = document.getElementById("resultSymbol");
 
-                    resultBox.className = "result-box spam-result";
+                resultElement.innerText = isSpam
+                    ? "⚠ SPAM DETECTED!"
+                    : "✓ SAFE MESSAGE";
 
-                    resultSymbol.innerText = "⚠️";
+                resultElement.className = isSpam ? "spam" : "safe";
 
-                    result.className = "spam";
+                detailsElement.innerText = isSpam
+                    ? "Warning! This message may contain suspicious content."
+                    : "This message appears to be safe.";
 
-                    result.innerText = "SPAM DETECTED!";
+                symbolElement.innerText = isSpam ? "⚠️" : "🛡️";
+                symbolElement.style.display = "block";
 
-                } else {
+                // UPDATE DASHBOARD
+                updateDashboard(data.result);
 
-                    resultBox.className = "result-box safe-result";
+                // RISK METER
+                const confidence = Number(data.confidence) || 0;
 
-                    resultSymbol.innerText = "✓";
+                const confidencePercent = confidence <= 1
+                    ? confidence * 100
+                    : confidence;
 
-                    result.className = "not-spam";
+                const risk = isSpam
+                    ? confidencePercent
+                    : 100 - confidencePercent;
 
-                    result.innerText = "SAFE MESSAGE";
+                const safeRisk = Math.max(0, Math.min(100, risk));
 
+                document.getElementById("riskMeter").style.display = "block";
+                document.getElementById("riskFill").style.width = safeRisk + "%";
+                document.getElementById("riskScore").innerText =
+                    Math.round(safeRisk) + "%";
+
+                let riskLabel = "LOW";
+
+                if (safeRisk >= 70) {
+                    riskLabel = "HIGH";
+                } else if (safeRisk >= 40) {
+                    riskLabel = "MEDIUM";
                 }
 
-                // Display prediction details
-                details.innerHTML =
-                    "<strong>Prediction:</strong> " + data.result +
-                    "<br><strong>ML Confidence:</strong> " +
-                    data.confidence + "%" +
-                    "<br><br><small>Analyzed using our trained Machine Learning model.</small>";
+                document.getElementById("riskLabel").innerText = riskLabel;
 
-                // Calculate estimated spam risk from model confidence
-                const confidence = Number(data.confidence);
-
-                if (!Number.isFinite(confidence)) {
-                    throw new Error("The model returned an invalid confidence score.");
+                if (
+                    Array.isArray(data.suspicious_words) &&
+                    data.suspicious_words.length > 0
+                ) {
+                    detailsElement.innerText +=
+                        " Suspicious words: " + data.suspicious_words.join(", ");
                 }
 
-                let spamRisk;
+                // SAVE TO MESSAGE HISTORY
+                const historyItem = {
+                    message: message,
+                    result: data.result,
+                    risk: Math.round(safeRisk),
+                    date: new Date().toLocaleString()
+                };
 
-                if (data.result === "SPAM") {
-                    spamRisk = confidence;
-                } else {
-                    spamRisk = 100 - confidence;
+                let history = [];
+
+                try {
+                    history = JSON.parse(
+                        localStorage.getItem("messageHistory") || "[]"
+                    );
+                } catch (error) {
+                    history = [];
                 }
 
-                // Keep the score between 0 and 100
-                spamRisk = Math.max(0, Math.min(100, spamRisk));
+                history.unshift(historyItem);
+                history = history.slice(0, 50);
 
-                const displayedRisk = Math.round(spamRisk);
+                localStorage.setItem(
+                    "messageHistory",
+                    JSON.stringify(history)
+                );
 
-                // Show the risk meter
-                riskMeter.style.display = "block";
+                displayHistory();
 
-                riskFill.style.width = displayedRisk + "%";
-                riskScoreDisplay.innerText = displayedRisk + "%";
-
-                riskFill.className = "risk-meter-fill";
-
-                if (displayedRisk < 35) {
-
-                    riskLabel.innerText = "LOW RISK";
-                    riskFill.classList.add("risk-low");
-
-                } else if (displayedRisk < 65) {
-
-                    riskLabel.innerText = "MEDIUM RISK";
-                    riskFill.classList.add("risk-medium");
-
-                } else {
-
-                    riskLabel.innerText = "HIGH RISK";
-                    riskFill.classList.add("risk-high");
-
-                }
-               updateDashboard(data.result);
             } catch (error) {
-
                 scanPanel.style.display = "none";
-                resultSymbol.style.display = "block";
 
-                riskMeter.style.display = "none";
+                document.getElementById("result").innerText =
+                    "Unable to check the message.";
 
-                resultBox.className = "result-box error-result";
+                document.getElementById("details").innerText =
+                    "Please make sure the Flask server is running and try again.";
 
-                resultSymbol.innerText = "!";
-
-                result.className = "normal";
-
-                result.innerText = "Unable to analyze message";
-
-                details.innerText = error.message;
-
+                console.error("Spam detection error:", error);
             }
-
         }
 
-        // Clear message and results
+        // CLEAR MESSAGE
         function clearMessage() {
-
             document.getElementById("message").value = "";
 
             document.getElementById("charCount").innerText =
@@ -520,82 +593,190 @@
 
             document.getElementById("result").innerText = "";
             document.getElementById("result").className = "";
-
             document.getElementById("details").innerText = "";
-
             document.getElementById("resultSymbol").innerText = "";
 
             document.getElementById("resultBox").style.display = "none";
-
             document.getElementById("scanPanel").style.display = "none";
-
             document.getElementById("riskMeter").style.display = "none";
 
             document.getElementById("riskFill").style.width = "0%";
             document.getElementById("riskScore").innerText = "0%";
             document.getElementById("riskLabel").innerText = "ANALYZING";
 
-            document.getElementById("resultSymbol").style.display = "block";
-
+            document.getElementById("voiceStatus").innerText =
+                "Click to speak your message";
         }
 
-        // Update character counter
+        // CHARACTER COUNTER
         function updateCount() {
-
-            let message = document.getElementById("message").value;
-
-            let counter = document.getElementById("charCount");
+            const message = document.getElementById("message").value;
+            const counter = document.getElementById("charCount");
 
             counter.innerText =
                 "Characters: " + message.length + " / 160";
 
-            if (message.length >= 140) {
-
-                counter.style.color = "#ef4444";
-
-            } else {
-
-                counter.style.color = "#155eef";
-
-            }
-
+            counter.style.color =
+                message.length >= 140 ? "#ef4444" : "#155eef";
         }
 
-        // Insert sample spam message
+        // SAMPLE SPAM MESSAGE
         function sampleMessage() {
-
             document.getElementById("message").value =
                 "Congratulations! You won a free prize! Claim now!";
 
             updateCount();
-
         }
 
-        // Insert normal SMS message
+        // NORMAL MESSAGE
         function normalMessage() {
-
             document.getElementById("message").value =
                 "Hello, how are you? Have a nice day!";
 
             updateCount();
-
         }
 
-        // Reveal sections when scrolling
+        // VOICE INPUT
+        function startVoiceInput() {
+            const voiceBtn = document.getElementById("voiceBtn");
+            const voiceStatus = document.getElementById("voiceStatus");
+            const messageBox = document.getElementById("message");
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                voiceStatus.innerText =
+                    "Voice input is not supported in this browser.";
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+
+            recognition.lang = "en-IN";
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            recognition.onstart = function () {
+                voiceBtn.innerText = "🎙️ Listening...";
+                voiceStatus.innerText = "Speak your SMS now...";
+            };
+
+            recognition.onresult = function (event) {
+                messageBox.value = event.results[0][0].transcript;
+                updateCount();
+
+                voiceStatus.innerText =
+                    "Voice message added successfully!";
+
+                voiceBtn.innerText = "🎤 Speak Message";
+            };
+
+            recognition.onerror = function () {
+                voiceStatus.innerText =
+                    "Could not hear you. Please try again.";
+
+                voiceBtn.innerText = "🎤 Speak Message";
+            };
+
+            recognition.onend = function () {
+                voiceBtn.innerText = "🎤 Speak Message";
+            };
+
+            recognition.start();
+        }
+
+        // DISPLAY MESSAGE HISTORY
+        function displayHistory() {
+            const historyList = document.getElementById("historyList");
+
+            let history = [];
+
+            try {
+                history = JSON.parse(
+                    localStorage.getItem("messageHistory") || "[]"
+                );
+            } catch (error) {
+                console.error("History loading error:", error);
+            }
+
+            if (!history.length) {
+                historyList.innerHTML =
+                    "<p>No messages checked yet.</p>";
+                return;
+            }
+
+            historyList.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <p><strong>Message:</strong> ${escapeHistoryText(item.message)}</p>
+                    <p><strong>Result:</strong> ${escapeHistoryText(item.result)}</p>
+                    <p><strong>Spam Risk:</strong> ${Number(item.risk)}%</p>
+                    <p><strong>Date:</strong> ${escapeHistoryText(item.date)}</p>
+                </div>
+            `).join("");
+        }
+
+        // SAFE HISTORY TEXT
+        function escapeHistoryText(value) {
+            const div = document.createElement("div");
+            div.textContent = String(value ?? "");
+            return div.innerHTML;
+        }
+
+        // CLEAR HISTORY
+        function clearHistory() {
+            if (confirm("Are you sure you want to clear message history?")) {
+                localStorage.removeItem("messageHistory");
+                displayHistory();
+            }
+        }
+        // EXPORT MESSAGE HISTORY AS CSV
+function exportHistory() {
+    const history = JSON.parse(localStorage.getItem("messageHistory")) || [];
+
+    if (history.length === 0) {
+        alert("No message history available to export!");
+        return;
+    }
+
+    const headers = ["Message", "Result", "Date"];
+
+    const rows = history.map(item => [
+        item.message || "",
+        item.result || "",
+        item.date || item.timestamp || ""
+    ]);
+
+    const csv = [headers, ...rows]
+        .map(row => row.map(value =>
+            `"${String(value).replace(/"/g, '""')}"`
+        ).join(","))
+        .join("\n");
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "SMS_Shield_Message_History.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+        // LOAD HISTORY WHEN PAGE OPENS
+        displayHistory();
+
+        // SCROLL REVEAL ANIMATIONS
         const revealObserver = new IntersectionObserver((entries) => {
-
             entries.forEach(entry => {
-
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add("visible");
-
                     revealObserver.unobserve(entry.target);
-
                 }
-
             });
-
         }, {
             threshold: 0.15
         });
@@ -603,11 +784,8 @@
         document.querySelectorAll(
             ".section-heading, .feature-card, .container"
         ).forEach(element => {
-
             revealObserver.observe(element);
-
         });
-
     </script>
 
 </body>
